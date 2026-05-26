@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Веб-студия</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Учебный сайт по веб-разработке: HTML, CSS, JavaScript. Слайдер отзывов и форма с проверкой данных.">
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="contacts.html">Отзывы</a>
+        <a href="about.html">О разработчике</a>
+        <div id="auth-buttons" style="margin-left: auto; display: flex; gap: 12px;"></div>
+    </nav>
+</header>
+
+<main>
+<section class="hero">
+    <h1>Современная веб-разработка</h1>
+    <p>HTML • CSS • JavaScript</p>
+
+    <div class="hero-illustration" aria-hidden="true">
+        <img src="assets/hero.jpg" alt="" loading="lazy">
+    </div>
+</section>
+
+<div class="page-grid">
+
+<section class="container">
+    <h2>Обратиться к нам</h2>
+    <p class="muted">
+        Здесь можно оставить запрос на создание сайта (демонстрация возможной функции).
+    </p>
+    <textarea id="requestText" placeholder="Опишите, какой сайт вы хотите: цели, страницы, дизайн, сроки..." rows="5"></textarea>
+    <button type="button" class="primary-btn">Отправить запрос</button>
+</section>
+
+<section class="container">
+    <h2>Основные технологии веб-разработки</h2>
+
+    <p>
+        Современная веб-разработка основывается на использовании
+        трёх ключевых технологий: HTML, CSS и JavaScript.
+        Каждая из них выполняет свою роль и отвечает за отдельный
+        аспект функционирования веб-приложений.
+    </p>
+
+    <ul>
+        <li><strong>HTML</strong> — структура страницы и семантика контента.</li>
+        <li><strong>CSS</strong> — визуальное оформление, адаптивность и анимации.</li>
+        <li><strong>JavaScript</strong> — интерактивность, логика и работа с данными.</li>
+    </ul>
+
+    <p>
+        Использование этих технологий позволяет создавать
+        динамичные и удобные сайты, отвечающие современным требованиям.
+    </p>
+</section>
+<section class="container">
+    <h2>Интерактивные элементы сайта</h2>
+
+    <p>
+        В рамках данной работы реализованы различные интерактивные элементы,
+        обеспечивающие взаимодействие пользователя с интерфейсом сайта.
+    </p>
+
+    <ul>
+        <li>Форма добавления отзывов с проверкой данных</li>
+        <li>Слайдер отзывов с кнопочным управлением</li>
+        <li>Динамическое обновление данных без перезагрузки страницы</li>
+        <li>Хранение пользовательских данных в localStorage</li>
+    </ul>
+
+    <p>
+        Эти элементы позволяют улучшить пользовательский опыт
+        и демонстрируют возможности языка JavaScript.
+    </p>
+</section>
+
+<section class="container">
+    <h2>Отзывы клиентов</h2>
+
+    <div class="slider-container">
+        <div class="slider-wrapper" id="sliderWrapper"></div>
+
+        <div class="slider-buttons">
+            <button id="prevBtn">←</button>
+            <button id="nextBtn">→</button>
+        </div>
+    </div>
+</section>
+<section class="container">
+    <h2>Применение веб-разработки</h2>
+
+    <p>
+        Веб-разработка широко применяется в различных сферах деятельности.
+        Современные веб-приложения используются не только для создания сайтов,
+        но и для разработки сложных информационных систем.
+    </p>
+
+    <ul>
+        <li>Корпоративные сайты и лендинги</li>
+        <li>Интернет-магазины и маркетплейсы</li>
+        <li>Веб-сервисы и онлайн-платформы</li>
+        <li>Панели управления и админ-системы</li>
+        <li>Образовательные порталы</li>
+    </ul>
+
+    <p>
+        Использование клиентских технологий позволяет
+        значительно сократить время отклика интерфейса
+        и повысить удобство работы пользователя.
+    </p>
+</section>
+<section class="container">
+    <div class="section-head">
+    <h2>Полезные ресурсы по веб-разработке</h2>
+    <img class="section-icon" src="assets/resources.jpg" alt="" loading="lazy">
+</div>
+
+    <div class="links-grid">
+        <a class="resource-card" href="https://developer.mozilla.org/ru/" target="_blank">
+            MDN Web Docs
+        </a>
+        <a class="resource-card" href="https://htmlacademy.ru" target="_blank">
+            HTML Academy
+        </a>
+        <a class="resource-card" href="https://css-tricks.com" target="_blank">
+            CSS Tricks
+        </a>
+        <a class="resource-card" href="https://learn.javascript.ru" target="_blank">
+            Learn JavaScript
+        </a>
+    </div>
+</section>
+
+
+
+<section class="container services full-span">
+    <div class="services-split">
+        <div class="services-left">
+            <h2>Наши направления</h2>
+            <p class="muted">
+                Учебный проект демонстрирует базовые принципы веб‑разработки: вёрстку, интерфейс и логику на JavaScript.
+            </p>
+
+            <ul class="services-points">
+                <li>Адаптивная вёрстка и аккуратные компоненты</li>
+                <li>Единый UI‑стиль и анимации</li>
+                <li>Интерактив: DOM, события, localStorage</li>
+            </ul>
+
+            <a class="mini-link" href="about.html">Подробнее о проекте →</a>
+        </div>
+
+        <div class="services-right">
+            <div class="service-list service-links">
+                <a class="service-card" href="https://developer.mozilla.org/ru/docs/Web/HTML" target="_blank" rel="noopener">
+                    <img class="service-img" src="assets/frontend.jpg" alt="" loading="lazy">
+                    <div class="service-content">
+                        <div class="service-title">Frontend</div>
+                        <div class="service-text">Вёрстка, семантика, адаптивность и аккуратные компоненты.</div>
+                    </div>
+                </a>
+
+                <a class="service-card" href="https://www.figma.com/" target="_blank" rel="noopener">
+                    <img class="service-img" src="assets/uiux.jpg" alt="" loading="lazy">
+                    <div class="service-content">
+                        <div class="service-title">UI / UX</div>
+                        <div class="service-text">Единый стиль, типографика, анимации и удобство пользователя.</div>
+                    </div>
+                </a>
+
+                <a class="service-card" href="https://learn.javascript.ru" target="_blank" rel="noopener">
+                    <img class="service-img" src="assets/js.jpg" alt="" loading="lazy">
+                    <div class="service-content">
+                        <div class="service-title">JavaScript‑логика</div>
+                        <div class="service-text">DOM, события, валидация форм, localStorage и динамический рендер.</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+</div>
+
+</main>
+
+<script src="reveal.js" defer></script>
+<script src="comments.js" defer></script>
+<script src="slider.js" defer></script>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">Веб-студия</div>
+            <div class="footer-note">Учебный проект по веб-программированию</div>
+        </div>
+
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+            <a href="index.html">Главная</a>
+            <a href="contacts.html">Отзывы</a>
+            <a href="about.html">О разработчике</a>
+        </nav>
+
+        <div class="footer-meta">
+            <div class="footer-chip">HTML • CSS • JavaScript</div>
+            <div class="footer-copy">© 2025</div>
+        </div>
+    </div>
+</footer>
+<script>
+// Проверка авторизации и обновление кнопок
+async function updateAuthButtons() {
+    const authBlock = document.getElementById('auth-buttons');
+    if (!authBlock) return;
+
+    try {
+        const res = await fetch('/api/me');
+        const user = res.ok ? await res.json() : null;
+
+        if (user) {
+            // Пользователь авторизован
+            authBlock.innerHTML = `
+                <a href="profile.html" class="primary-btn">👤 ${user.username}</a>
+                <button onclick="logout()" class="primary-btn" style="background: #ff4d4d;">Выход</button>
+            `;
+        } else {
+            // Не авторизован
+            authBlock.innerHTML = `
+                <a href="login.html" class="primary-btn">Войти</a>
+                <a href="register.html" class="primary-btn" style="background: linear-gradient(135deg, #9f4dff, #ff7cff);">Регистрация</a>
+            `;
+        }
+    } catch (e) {
+        console.error("Ошибка проверки авторизации");
+        authBlock.innerHTML = `
+            <a href="login.html" class="primary-btn">Войти</a>
+            <a href="register.html" class="primary-btn" style="background: linear-gradient(135deg, #9f4dff, #ff7cff);">Регистрация</a>
+        `;
+    }
+}
+
+// Выход
+async function logout() {
+    if (confirm("Выйти из аккаунта?")) {
+        await fetch('/api/logout', { method: 'POST' });
+        window.location.href = 'index.html';
+    }
+}
+
+// Запуск при загрузке страницы
+document.addEventListener('DOMContentLoaded', updateAuthButtons);
+</script>
+<script src="auth.js"></script>
+</body>
+</html>

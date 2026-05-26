@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>О разработчике</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Информация о разработчике и целях учебного проекта по веб-программированию.">
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="contacts.html">Отзывы</a>
+        <a href="about.html">О разработчике</a>
+        <div id="auth-buttons" style="margin-left: auto; display: flex; gap: 12px;"></div>
+    </nav>
+</header>
+
+<main>
+
+<section class="container">
+    <h2>О разработчике</h2>
+
+    <div class="about-card">
+        <p class="about-title"><strong>Лебедев Влад</strong>, группа <strong>ПРИ23/1</strong></p>
+        <p class="muted">Курсовая работа по дисциплине: веб‑программирования </p>
+        <p class="muted"> Преподаватель: <strong>Ларичева Татьяна Викторовна</strong>.</p>
+
+        <div class="about-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">DOM</span>
+            <span class="tag">localStorage</span>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <h2>Что использовано для сайта такого качества</h2>
+    <ul>
+        <li><strong>Семантическая HTML‑структура</strong> (header / main / section / footer) и читаемая разметка.</li>
+        <li><strong>Единый стиль</strong>: переменные цветов, отступов и скруглений, общие карточки и кнопки.</li>
+        <li><strong>Адаптивность</strong> (mobile‑first, медиа‑запросы) — корректный вид на разных экранах.</li>
+        <li><strong>Интерактив на JavaScript</strong>: работа с DOM, события, валидация формы, динамический рендер.</li>
+        <li><strong>Хранение данных</strong>: отзывы сохраняются в <code>localStorage</code> и остаются после обновления страницы.</li>
+        <li><strong>Эффекты</strong>: плавные hover‑состояния, анимация появления блоков при прокрутке (IntersectionObserver).</li>
+        <li><strong>Безопасность ввода</strong>: вывод текста через <code>textContent</code>, чтобы избежать вставки HTML пользователем.</li>
+    </ul>
+</section>
+
+<section class="container timeline">
+    <h2>Лента разработки</h2>
+
+    <div class="timeline-list">
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-title">Структура страниц</div>
+                <div class="timeline-text">Созданы основные страницы: Главная, Отзывы и О разработчике.</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-title">Стили и единая визуальная система</div>
+                <div class="timeline-text">Добавлены дизайн‑переменные, карточки, кнопки, аккуратные отступы и типографика.</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-title">Отзывы и оценка звёздами</div>
+                <div class="timeline-text">Форма с проверкой полей, выбором оценки 1–5 и сохранением в localStorage.</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-title">Слайдер и “вау‑эффекты”</div>
+                <div class="timeline-text">Слайдер отзывов на главной и эффект появления элементов при прокрутке.</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-title">Финальная полировка</div>
+                <div class="timeline-text">Подвал сайта, двухколоночная главная, улучшение стабильности и доступности.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<script src="reveal.js" defer></script>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">Веб-студия</div>
+            <div class="footer-note">Учебный проект по веб-программированию</div>
+        </div>
+
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+            <a href="index.html">Главная</a>
+            <a href="contacts.html">Отзывы</a>
+            <a href="about.html">О разработчике</a>
+        </nav>
+
+        <div class="footer-meta">
+            <div class="footer-chip">HTML • CSS • JavaScript</div>
+            <div class="footer-copy">© 2025</div>
+        </div>
+    </div>
+</footer>
+<script>
+// Проверка авторизации и обновление кнопок
+async function updateAuthButtons() {
+    const authBlock = document.getElementById('auth-buttons');
+    if (!authBlock) return;
+
+    try {
+        const res = await fetch('/api/me');
+        const user = res.ok ? await res.json() : null;
+
+        if (user) {
+            // Пользователь авторизован
+            authBlock.innerHTML = `
+                <a href="profile.html" class="primary-btn">👤 ${user.username}</a>
+                <button onclick="logout()" class="primary-btn" style="background: #ff4d4d;">Выход</button>
+            `;
+        } else {
+            // Не авторизован
+            authBlock.innerHTML = `
+                <a href="login.html" class="primary-btn">Войти</a>
+                <a href="register.html" class="primary-btn" style="background: linear-gradient(135deg, #9f4dff, #ff7cff);">Регистрация</a>
+            `;
+        }
+    } catch (e) {
+        console.error("Ошибка проверки авторизации");
+        authBlock.innerHTML = `
+            <a href="login.html" class="primary-btn">Войти</a>
+            <a href="register.html" class="primary-btn" style="background: linear-gradient(135deg, #9f4dff, #ff7cff);">Регистрация</a>
+        `;
+    }
+}
+
+// Выход
+async function logout() {
+    if (confirm("Выйти из аккаунта?")) {
+        await fetch('/api/logout', { method: 'POST' });
+        window.location.href = 'index.html';
+    }
+}
+
+// Запуск при загрузке страницы
+document.addEventListener('DOMContentLoaded', updateAuthButtons);
+</script>
+<script src="auth.js"></script>
+</body>
+</html>

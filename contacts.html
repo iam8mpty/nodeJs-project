@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отзывы</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Форма добавления отзывов с проверкой данных и сохранением в localStorage.">
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="contacts.html">Отзывы</a>
+        <a href="about.html">О разработчике</a>
+        
+        <div id="auth-buttons" style="margin-left: auto; display: flex; gap: 12px; align-items: center;">
+            <!-- Кнопки будут добавляться через JavaScript -->
+        </div>
+    </nav>
+</header>
+
+<main>
+<section class="container">
+    <h2>Оставить отзыв</h2>
+
+    <input id="name" placeholder="Имя" autocomplete="name">
+    <input id="email" placeholder="Email" inputmode="email" autocomplete="email">
+
+
+    <div class="rating-block" aria-label="Оценка">
+        <div class="rating-title">Оценка</div>
+        <div class="rating" role="radiogroup" aria-label="Оценка от 1 до 5">
+            <input type="radio" id="star5" name="rating" value="5" checked>
+            <label for="star5" title="5"></label>
+            <input type="radio" id="star4" name="rating" value="4">
+            <label for="star4" title="4"></label>
+            <input type="radio" id="star3" name="rating" value="3">
+            <label for="star3" title="3"></label>
+            <input type="radio" id="star2" name="rating" value="2">
+            <label for="star2" title="2"></label>
+            <input type="radio" id="star1" name="rating" value="1">
+            <label for="star1" title="1"></label>
+        </div>
+    </div>
+    <textarea id="message" placeholder="Отзыв (от 50 символов)" rows="5"></textarea>
+
+    <button id="sendBtn">Отправить</button>
+
+    <div id="errors"></div>
+
+    <hr>
+
+    <div id="comments"></div>
+</section>
+
+<section class="container works">
+    <h2>Лента проделанных работ</h2>
+    <p class="muted">Небольшие примеры того, что умеет учебный проект (без реального сервера).</p>
+
+    <div class="works-grid">
+        <article class="work-card">
+            <div class="work-badge">UI</div>
+            <h3>Адаптивная вёрстка</h3>
+            <p>Страница корректно выглядит на телефоне и на ПК, элементы подстраиваются под ширину экрана.</p>
+        </article>
+
+        <article class="work-card">
+            <div class="work-badge">JS</div>
+            <h3>Отзывы + localStorage</h3>
+            <p>Добавление отзывов с валидацией и сохранением на устройстве, чтобы данные не терялись при обновлении.</p>
+        </article>
+
+        <article class="work-card">
+            <div class="work-badge">UX</div>
+            <h3>Слайдер и анимации</h3>
+            <p>Слайдер отзывов на главной и плавные эффекты появления/наведения для улучшения восприятия.</p>
+        </article>
+
+        <article class="work-card">
+            <div class="work-badge">A11Y</div>
+            <h3>Аккуратные состояния</h3>
+            <p>Фокус-стили, понятные кнопки, поддержка prefers-reduced-motion для доступности.</p>
+        </article>
+    </div>
+</section>
+
+</main>
+
+<script src="reveal.js" defer></script>
+<script src="comments.js" defer></script>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">Веб-студия</div>
+            <div class="footer-note">Учебный проект по веб-программированию</div>
+        </div>
+
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+            <a href="index.html">Главная</a>
+            <a href="contacts.html">Отзывы</a>
+            <a href="about.html">О разработчике</a>
+        </nav>
+
+        <div class="footer-meta">
+            <div class="footer-chip">HTML • CSS • JavaScript</div>
+            <div class="footer-copy">© 2025</div>
+        </div>
+    </div>
+</footer>
+<script>
+// Проверка авторизации и обновление кнопок
+async function updateAuthButtons() {
+    const authBlock = document.getElementById('auth-buttons');
+    if (!authBlock) return;
+
+    try {
+        const res = await fetch('/api/me');
+        const user = res.ok ? await res.json() : null;
+
+        if (user) {
+            // Пользователь авторизован
+            authBlock.innerHTML = `
+                <a href="profile.html" class="primary-btn">👤 ${user.username}</a>
+                <button onclick="logout()" class="primary-btn" style="background: #ff4d4d;">Выход</button>
+            `;
+        } else {
+            // Не авторизован
+            authBlock.innerHTML = `
+                <a href="login.html" class="primary-btn">Войти</a>
+                <a href="register.html" class="primary-btn" style="background: linear-gradient(135deg, #9f4dff, #ff7cff);">Регистрация</a>
+            `;
+        }
+    } catch (e) {
+        console.error("Ошибка проверки авторизации");
+        authBlock.innerHTML = `
+            <a href="login.html" class="primary-btn">Войти</a>
+            <a href="register.html" class="primary-btn" style="background: linear-gradient(135deg, #9f4dff, #ff7cff);">Регистрация</a>
+        `;
+    }
+}
+
+// Выход
+async function logout() {
+    if (confirm("Выйти из аккаунта?")) {
+        await fetch('/api/logout', { method: 'POST' });
+        window.location.href = 'index.html';
+    }
+}
+
+// Запуск при загрузке страницы
+document.addEventListener('DOMContentLoaded', updateAuthButtons);
+</script>
+</body>
+</html>

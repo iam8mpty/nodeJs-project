@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="contacts.html">Отзывы</a>
+            <a href="about.html">О разработчике</a>
+            <div id="auth-buttons" style="margin-left: auto; display: flex; gap: 12px;"></div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Личный кабинет</h2>
+        <div id="user-info"></div>
+        <button onclick="logout()" style="background:#ff4d4d;">Выйти</button>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        async function loadProfile() {
+            const res = await fetch('/api/me');
+            if (res.ok) {
+                const user = await res.json();
+                document.getElementById('user-info').innerHTML = `
+                    <h3>Добро пожаловать, ${user.username}!</h3>
+                    <p>Email: ${user.email}</p>
+                `;
+            }
+        }
+        loadProfile();
+    </script>
+</body>
+</html>
